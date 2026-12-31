@@ -1,0 +1,110 @@
+.category-showcase {
+  padding: clamp(50px, 7vw, 86px) 5%;
+}
+
+.category-showcase__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  margin-bottom: 34px;
+}
+.category-showcase__head h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  color: var(--color-forest);
+}
+.category-showcase__head .muted {
+  color: var(--color-muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+.category-showcase__head .divider {
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.category-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.category-card__photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  color: var(--color-forest);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: var(--shadow-soft);
+}
+.category-card__icon {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38%;
+  height: 38%;
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.6);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 6px 18px rgba(28, 56, 47, 0.12);
+}
+.category-card__icon svg {
+  width: 48%;
+  height: 48%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.category-card:hover .category-card__photo {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-deep);
+}
+
+.category-card__photo--more { color: var(--color-sand); }
+.category-card__photo--more .category-card__icon {
+  background: rgba(11, 24, 18, 0.45);
+}
+
+.category-card__label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-forest);
+}
+.category-card__label span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.category-card:hover .category-card__label span {
+  transform: translateX(3px);
+}
+
+@media (max-width: 850px) {
+  .category-showcase__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .category-showcase__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

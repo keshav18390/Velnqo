@@ -1,0 +1,15 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+await page.goto("http://localhost:5173/", { waitUntil: "networkidle", timeout: 30000 });
+await page.waitForTimeout(1500);
+await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.32));
+await page.waitForTimeout(600);
+await page.screenshot({ path: "smoke-scroll-1.png" });
+await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.62));
+await page.waitForTimeout(600);
+await page.screenshot({ path: "smoke-scroll-2.png" });
+await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+await page.waitForTimeout(600);
+await page.screenshot({ path: "smoke-scroll-3.png" });
+await browser.close();

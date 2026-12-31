@@ -1,0 +1,118 @@
+/* VELNQO — a virtual boutique rack, not a third-party storefront widget. */
+.hanging-edit{background:#f6f1e8;border-bottom:1px solid var(--line);color:var(--green);padding:clamp(42px,5vw,72px) 0 40px;overflow:hidden}
+.hanging-edit__inner{max-width:1440px;margin:0 auto;padding:0 5%}
+.hanging-edit__head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:24px}
+.hanging-edit__head h2{font-size:clamp(2.3rem,4.5vw,4.1rem);line-height:1.06;margin:4px 0 9px}
+.hanging-edit__head p{font-size:1rem;color:#53645a}
+.hanging-edit__head .eyebrow{color:#9b6c3b}
+.rack-browse{display:flex;gap:12px;align-items:center;flex-shrink:0;flex-wrap:wrap}
+.rack-window{position:relative;border:1px solid #dfd5c4;border-radius:5px;background:radial-gradient(ellipse at 50% 5%,#fffdf8 0,#f4ece0 59%,#eadcc8 100%);overflow:hidden;box-shadow:inset 0 -20px 70px #bba3820c}
+.rack-window::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(103deg,transparent 18%,#fff9 19%,transparent 44%,#fff4 49%,transparent 67%);opacity:.22}
+.rack-scroll{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#baa17b #f0e7da;position:relative;z-index:1}
+.rack-lineup{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;min-width:760px;padding:24px 24px 24px}
+.rack-rope{position:absolute;z-index:0;left:0;right:0;top:29px;height:8px;border-radius:8px;background:repeating-linear-gradient(114deg,#b6976b 0px,#d4b88a 2px,#b69468 4px,#96754d 5px,#d1b484 8px);box-shadow:0 2px 4px #4c352b40,0 1px 1px #795b32 inset}
+.rack-rope::before,.rack-rope::after{content:"";position:absolute;top:-4px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e3caa1,#99764e 58%,#765b3a);border:1px solid #99784f;box-shadow:0 3px 4px #62432c38}
+.rack-rope::before{left:3px}.rack-rope::after{right:3px}
+.rack-item{display:flex;flex-direction:column;align-items:center;position:relative;min-width:0;scroll-snap-align:center;z-index:1;padding:0 10px}
+.rack-garment{display:block;width:100%;position:relative;aspect-ratio:1/1.45;max-height:420px;}
+.rack-garment__sprite{position:absolute;inset:0;transform-origin:50% 7px;transition:transform .65s cubic-bezier(.25,.75,.4,1);filter:drop-shadow(9px 13px 7px #59442d29);background-image:url('hanging-garments.png');background-size:400% 100%;background-repeat:no-repeat;background-position:var(--rack-position) center}
+.rack-garment:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:3px}
+.rack-item__meta{display:grid;gap:2px;text-align:center;margin:15px 0 3px;min-height:57px;align-content:start}
+.rack-item__meta a{font-weight:700;font-size:1rem;line-height:1.3}
+.rack-item__meta a:hover{text-decoration:underline;text-underline-offset:4px}
+.rack-item__meta .price{font-size:.95rem;font-weight:500;color:#6b634f}
+.rack-item__custom{font-size:.86rem;color:var(--green);text-decoration:underline;text-underline-offset:4px;padding:7px 4px}
+.rack-bottom{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:15px;color:#68766a;font-size:.875rem}
+.rack-scroll-controls{display:flex;gap:8px;align-items:center}
+.rack-scroll-controls button{display:grid;place-items:center;border:1px solid #bba682;background:transparent;color:var(--green);font-size:20px;line-height:1;width:42px;height:42px;border-radius:50%}
+.rack-scroll-controls button:hover:not(:disabled){background:var(--green);color:white}
+.rack-scroll-controls button:disabled{opacity:.35;cursor:default}
+@media(max-width:850px){.hanging-edit__head{align-items:start;flex-direction:column;gap:13px}.rack-lineup{grid-auto-columns:clamp(180px,39vw,245px);min-width:max-content;padding-inline:16px}.rack-item{padding-inline:8px}.rack-garment{max-height:none;min-height:0}.rack-bottom{align-items:start}.rack-browse{gap:10px}.rack-browse .outline{min-height:42px;padding:8px 13px}}
+@media(max-width:440px){.hanging-edit__inner{padding:0 4%}.rack-lineup{grid-auto-columns:72vw;gap:4px}.rack-item{padding-inline:24px}.rack-bottom{font-size:13px}.rack-garment{max-height:360px}.rack-browse{width:100%}.rack-browse .outline{flex:1}.rack-item__meta a{font-size:1rem}}
+/* Preserve the proportions of the individual photographic garment cutouts. */
+.rack-lineup{grid-auto-columns:calc((100% - 48px)/var(--rack-count));min-width:760px}
+.rack-garment{aspect-ratio:auto;height:clamp(275px,31vw,405px);max-height:none}
+.rack-garment__sprite{inset:0 auto 0 50%;height:100%;aspect-ratio:var(--rack-ratio);translate:-50% 0;background-size:var(--rack-bg-size) 100%}
+.rack-item:nth-of-type(3) .rack-garment__sprite{clip-path:polygon(0 0,100% 0,100% 100%,5% 100%,5% 49%,0 42%)}
+@media(max-width:850px){.rack-lineup{grid-auto-columns:clamp(194px,42vw,255px);min-width:max-content}.rack-garment{height:340px}}
+@media(max-width:440px){.rack-lineup{grid-auto-columns:70vw}.rack-garment{height:340px}}
+.rack-item:nth-of-type(2) .rack-garment__sprite{clip-path:polygon(0 0,100% 0,100% 27%,95% 29%,95% 39%,100% 43%,100% 100%,0 100%)}
+
+/* Separate side-profile and front-facing photographic mockups preserve fabric thickness.
+   A shared pivot and coordinated perspective rotation blend the two poses. */
+.rack-touch-instruction{display:none}
+@media(min-width:851px){
+ .rack-lineup{grid-template-columns:repeat(var(--rack-count),minmax(0,1fr));grid-auto-columns:auto;padding-inline:clamp(28px,7vw,110px)}
+}
+.rack-item{
+ --front-angle:-82deg;--front-opacity:0;--side-angle:0deg;--side-opacity:1;
+ --spotlight:0;--garment-shadow:8px 12px 7px #59442d28;
+}
+.rack-garment{isolation:isolate;perspective:1600px;perspective-origin:50% 48%;cursor:pointer}
+.rack-garment:before{
+ content:"";position:absolute;z-index:-1;inset:0 -7% -4%;
+ background:radial-gradient(ellipse at 50% 44%,#fffef9b8 0%,#fff9 24%,transparent 69%);
+ opacity:var(--spotlight);transition:opacity .5s ease;pointer-events:none
+}
+.rack-garment__pivot{
+ position:absolute;inset:0;transform-origin:50% 7px;transform-style:preserve-3d;
+ animation:rack-breeze 7s var(--rack-delay,0s) ease-in-out infinite;
+}
+@keyframes rack-breeze{0%,100%{transform:rotateZ(-.65deg)}50%{transform:rotateZ(.65deg)}}
+.rack-garment__side,.rack-garment__sprite{
+ pointer-events:none;position:absolute;inset:0 auto 0 50%;height:100%;
+ translate:-50% 0;transform-origin:50% 7px;
+ filter:drop-shadow(var(--garment-shadow));backface-visibility:hidden;
+ background-repeat:no-repeat;
+ transition:transform .8s cubic-bezier(.22,.72,.32,1),opacity .34s ease,filter .5s ease;
+}
+.rack-garment__side{
+ aspect-ratio:var(--side-ratio);background-image:url('hanging-garments-side.png');
+ background-size:var(--side-bg-size) 100%;background-position:var(--side-position) center;
+ transform:rotateY(var(--side-angle));opacity:var(--side-opacity);
+}
+.rack-garment__sprite{
+ transform:rotateY(var(--front-angle));opacity:var(--front-opacity);
+}
+.rack-item:has(:focus-visible),.rack-item.is-facing{
+ z-index:3;--front-angle:0deg;--front-opacity:1;--side-angle:38deg;--side-opacity:0;
+ --spotlight:1;--garment-shadow:10px 15px 9px #59442d35;
+}
+.rack-item:has(:focus-visible) .rack-garment__pivot,.rack-item.is-facing .rack-garment__pivot{animation:none;transform:rotateZ(0)}
+.rack-item__meta a,.rack-item__custom{transition:color .25s ease}
+.rack-item:has(:focus-visible) .rack-item__meta a,.rack-item.is-facing .rack-item__meta a{color:#976a33}
+@media(hover:hover) and (pointer:fine){
+ .rack-item:hover{
+  z-index:3;--front-angle:0deg;--front-opacity:1;--side-angle:38deg;--side-opacity:0;
+  --spotlight:1;--garment-shadow:10px 15px 9px #59442d35;
+ }
+ .rack-item:hover .rack-garment__pivot{animation:none;transform:rotateZ(0)}
+ .rack-item:hover .rack-item__meta a{color:#976a33}
+}
+@media(hover:none){.rack-desktop-instruction{display:none}.rack-touch-instruction{display:inline}}
+@media(prefers-reduced-motion:reduce){
+ .rack-garment__pivot{animation:none!important;transform:none!important}
+ .rack-garment__sprite,.rack-garment__side,.rack-garment:before{transition:none!important}
+ .rack-scroll{scroll-behavior:auto}
+}
+.rack-item__meta{margin-top:25px}
+
+/* The boutique edit: individual pieces, revealable product notes, six garments. */
+.hanging-edit{background:linear-gradient(155deg,#faf7ef,#f2ebdf 75%);padding-block:clamp(42px,6vw,84px) 42px}
+.rack-window{border-radius:16px;border-color:#cfbea3;background:radial-gradient(ellipse at 50% 10%,#fffdf6,#f3ebe0 65%,#e9d9c0);box-shadow:0 14px 48px #4735260c,inset 0 0 42px #917a5717}
+.rack-lineup{grid-template-columns:repeat(var(--rack-count),minmax(176px,1fr));grid-auto-columns:auto;min-width:max(100%,1112px);padding:24px 26px 22px;gap:0}
+.rack-garment{height:clamp(275px,28vw,352px)}
+.rack-rope{height:7px;top:29px;background:linear-gradient(#f0d6ab,#a28459 35%,#c3a46e 59%,#8b6d47);box-shadow:0 3px 5px #4c352b2b}
+.rack-item__meta{min-height:51px;margin:16px 0 4px;line-height:1.3}
+.rack-item__meta a{font-size:clamp(.84rem,1.12vw,.97rem)}
+.rack-item__quick{display:grid;align-content:start;justify-items:center;gap:5px;width:100%;min-height:112px;padding:11px 6px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .28s ease,transform .3s ease,visibility .28s;background:#fffdf7d9;border:1px solid #d5c7af;border-radius:8px;text-align:center;font-size:12px;color:#5c695b;line-height:1.3}
+.rack-item__quick strong{font-size:13px;color:var(--green)}
+.rack-detail-link{margin-top:5px;color:var(--green);font-size:12px;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:6px;border-top:1px solid #e1d7c5;width:100%;justify-content:center;padding:7px 0 0}
+.rack-detail-link:hover{text-decoration:underline;text-underline-offset:3px}
+.rack-item:has(:focus-visible) .rack-item__quick,.rack-item.is-facing .rack-item__quick{opacity:1;visibility:visible;transform:none}
+@media(hover:hover) and (pointer:fine){.rack-item:hover .rack-item__quick,.rack-item:focus-within .rack-item__quick{opacity:1;visibility:visible;transform:none}}
+.rack-item.new-rack .rack-garment__sprite{background-image:var(--rack-front-image);height:var(--rack-art-height);clip-path:none}
+.rack-item.new-rack .rack-garment__side{background-image:var(--rack-side-image);height:var(--rack-art-height)}
+@media(max-width:850px){.rack-lineup{grid-template-columns:repeat(var(--rack-count),clamp(206px,42vw,255px));min-width:max-content;padding-inline:16px}.rack-garment{height:330px}.rack-item__meta a{font-size:1rem}}
+@media(max-width:440px){.rack-lineup{grid-template-columns:repeat(var(--rack-count),70vw);gap:4px}.rack-item{padding-inline:20px}.rack-garment{height:320px}}
+@media(prefers-reduced-motion:reduce){.rack-item__quick{transition:none}}

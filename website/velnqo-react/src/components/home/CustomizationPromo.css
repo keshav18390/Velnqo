@@ -1,0 +1,105 @@
+.customization-promo {
+  position: relative;
+  background: var(--color-forest-dark);
+  color: #fffaf3;
+  padding: clamp(56px, 8vw, 96px) 0;
+  overflow: hidden;
+}
+
+.customization-promo__backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(52vw, 620px);
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(to left, #000 40%, transparent 92%);
+  mask-image: linear-gradient(to left, #000 40%, transparent 92%);
+  pointer-events: none;
+}
+.customization-promo__backdrop .pedestal-scene {
+  position: static;
+  width: 100%;
+  height: 100%;
+}
+
+.customization-promo__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.eyebrow--light {
+  color: var(--color-sand);
+}
+
+.customization-promo__copy h2 {
+  margin-top: 10px;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+}
+.customization-promo__copy h2 em {
+  font-style: italic;
+  color: var(--color-sand);
+}
+.customization-promo__copy p {
+  margin-top: 16px;
+  max-width: 420px;
+  color: #e7e9de;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.btn-light {
+  margin-top: 24px;
+  background: var(--color-ivory);
+  color: var(--color-forest);
+  border-radius: 100px;
+}
+.btn-light:hover {
+  background: #fff5ed;
+}
+
+.customization-promo__steps {
+  display: grid;
+  gap: 18px;
+}
+.customization-promo__step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.customization-promo__step-number {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-sand);
+  color: var(--color-forest-dark);
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.customization-promo__step strong {
+  display: block;
+  font-size: 15px;
+}
+.customization-promo__step p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #c5d1c5;
+}
+
+@media (max-width: 850px) {
+  .customization-promo__inner {
+    grid-template-columns: 1fr;
+  }
+}

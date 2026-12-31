@@ -1,0 +1,40 @@
+/* Small, consistent motion refinements for VELNQO. Base content stays usable without JS. */
+.cinematic .hero-image{isolation:isolate}
+.cinematic .hero-image::before{
+  content:"";position:absolute;inset:0;
+  background:url('hero.png') center center/cover no-repeat;
+  z-index:-1;pointer-events:none;
+  animation:velnqo-hero-pan 6.8s cubic-bezier(.16,.78,.22,1) both
+}
+.cinematic .hero-caption{z-index:2}
+@keyframes velnqo-hero-pan{0%{transform:scale(1.085)}100%{transform:scale(1)}}
+@keyframes velnqo-reveal{from{opacity:0;transform:translateY(23px)}to{opacity:1;transform:translateY(0)}}
+.v-motion-in{animation:velnqo-reveal .72s cubic-bezier(.2,.75,.27,1) both;animation-delay:var(--v-motion-delay,0ms)}
+.v-motion-in:focus-within{animation-delay:0ms}
+.category .photo img,.product .photo img,.gift-banner .photo img,.feature .photo img{
+  transition:transform .72s cubic-bezier(.22,.72,.28,1),filter .45s ease;
+  transform-origin:50% 50%;
+}
+@media(hover:hover) and (pointer:fine){
+ .category:hover .photo img,.category:focus-visible .photo img,.product:hover .photo img,.product:focus-within .photo img{
+   transform:scale(1.055);filter:saturate(1.06)
+ }
+ .gift-banner:hover .photo img,.feature:hover .photo img{transform:scale(1.035)}
+ nav a{position:relative}
+ nav a:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:#b39761;transform:scaleX(0);transform-origin:50% 50%;transition:transform .28s ease}
+ nav a:hover:after,nav a:focus-visible:after{transform:scaleX(1)}
+ .cinematic .button,.gift-motion-copy .button,.feature .button,.hanging-edit .outline{position:relative;overflow:hidden;isolation:isolate}
+ .cinematic .button:after,.gift-motion-copy .button:after,.feature .button:after,.hanging-edit .outline:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  transform:translateX(-130%) skewX(-14deg);
+  background:linear-gradient(105deg,transparent 30%,#fff4 49%,transparent 68%);
+  z-index:-1;transition:transform .75s ease
+ }
+ .cinematic .button:hover:after,.gift-motion-copy .button:hover:after,.feature .button:hover:after,.hanging-edit .outline:hover:after{transform:translateX(130%) skewX(-14deg)}
+ .rack-item__custom{position:relative}
+ .rack-item__custom:hover{color:#99703d}
+}
+@media(prefers-reduced-motion:reduce){
+ .cinematic .hero-image::before,.v-motion-in{animation:none!important;transform:none!important;opacity:1!important}
+ .category .photo img,.product .photo img,.gift-banner .photo img,.feature .photo img{transition:none!important;transform:none!important}
+}
